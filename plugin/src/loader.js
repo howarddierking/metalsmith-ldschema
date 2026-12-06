@@ -1,7 +1,7 @@
 import * as R from 'ramda';
 import * as path from 'path';
 import rdf from 'rdf-ext';
-import rdfParser from 'rdf-parse';
+import { rdfParser } from 'rdf-parse';
 import { Readable } from 'stream';
 import * as Rx from './ramdaExt.js';
 
@@ -13,7 +13,7 @@ export const parseFileData = async (baseIRI, fileName, fileStream) => {
     return new Promise((resolve, reject) => {
         const ds = rdf.dataset();
 
-        rdfParser.default.parse(fileStream, { path: fileName, baseIRI })
+        rdfParser.parse(fileStream, { path: fileName, baseIRI })
         .on('data', q => {
             ds.add(q);
         })

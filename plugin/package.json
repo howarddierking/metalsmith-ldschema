@@ -31,19 +31,19 @@
     "node": ">=16"
   },
   "dependencies": {
-    "@rdfjs/namespace": "^2.0.0",
-    "clownface": "^1.5.1",
-    "ramda": "^0.28.0",
-    "rdf-ext": "^2.0.1",
-    "rdf-parse": "^2.0.0"
+    "@rdfjs/namespace": "^2.0.1",
+    "clownface": "^2.0.3",
+    "ramda": "^0.32.0",
+    "rdf-ext": "^2.6.0",
+    "rdf-parse": "^5.0.0"
   },
   "devDependencies": {
-    "chai": "^4.3.6",
-    "eslint": "^8.13.0",
+    "chai": "^6.3.0",
+    "eslint": "^10.16.0",
     "eslint-config-airbnb-base": "^15.0.0",
-    "eslint-plugin-import": "^2.26.0",
-    "eslint-plugin-prettier": "^4.0.0",
-    "mocha": "^9.2.2",
-    "prettier": "^2.6.2"
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-prettier": "^5.5.7",
+    "mocha": "^12.0.3",
+    "prettier": "^3.10.2"
   }
 }
