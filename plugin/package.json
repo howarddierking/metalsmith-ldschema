@@ -10,8 +10,7 @@
   "scripts": {
     "test": "npx mocha --recursive",
     "test:debug": "npx mocha inspect --recursive",
-    "lint": "eslint ./src/** ./test/**",
-    "lint:check": "eslint --print-config . | eslint-config-prettier-check"
+    "lint": "eslint src test"
   },
   "repository": {
     "type": "git",
@@ -41,11 +40,12 @@
     "rdf-parse": "^5.0.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "chai": "^6.3.0",
     "eslint": "^10.16.0",
-    "eslint-config-airbnb-base": "^15.0.0",
-    "eslint-plugin-import": "^2.32.0",
+    "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-prettier": "^5.5.7",
+    "globals": "^17.15.0",
     "mocha": "^12.0.3",
     "prettier": "^3.10.2"
   }
