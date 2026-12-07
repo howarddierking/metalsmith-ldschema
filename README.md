@@ -60,3 +60,7 @@ docker run -it \
 ## Tests
 
 Tests for the plugin can be run with `npm run test` from within the plugin directory.
+
+## Releasing
+
+Releases are published by the **Release** GitHub Actions workflow (Actions → Release → Run workflow). Choose `patch`, `minor`, or `major` to bump the plugin version, or `none` to release the version already in `plugin/package.json`. The workflow runs the tests, commits and tags the version on `master`, publishes to npm with provenance, and creates a GitHub release.
