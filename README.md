@@ -2,7 +2,7 @@
 Metalsmith plugin for generating Web documentation for a linked data vocabulary. Inspired by https://schema.org
 
 ## Requirements and Dependencies/Assumptions
-* Node v16
+* Node v26
 * Metalsmith (^2.3.0)
 * Metalsmith Layouts (^2.3.1) plus a JSTransformer of your choosing (preferrably [EJS](https://github.com/mde/ejs))
 * Metalsmith Permalinks (^2.2.0)
@@ -50,7 +50,7 @@ docker run -it \
   -p 8080:8080 \
   --entrypoint="" \
   --workdir="/project" \
-  node:lts-gallium \
+  node:26 \
   sh -c "npm install && npm run build"
 ```
 

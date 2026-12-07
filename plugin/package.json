@@ -1,6 +1,6 @@
 {
   "name": "metalsmith-ldschema",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "description": "Metalsmith plugin for generating Web documentation for a linked data vocabulary. Inspired by https://schema.org",
   "main": "src/index.js",
   "type": "module",
