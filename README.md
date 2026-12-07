@@ -1,4 +1,9 @@
 # metalsmith-ldschema
+
+[![CI](https://github.com/howarddierking/metalsmith-ldschema/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/howarddierking/metalsmith-ldschema/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/metalsmith-ldschema)](https://www.npmjs.com/package/metalsmith-ldschema)
+[![License](https://img.shields.io/npm/l/metalsmith-ldschema)](https://github.com/howarddierking/metalsmith-ldschema/blob/master/LICENSE)
+
 Metalsmith plugin for generating Web documentation for a linked data vocabulary. Inspired by https://schema.org
 
 ## Requirements and Dependencies/Assumptions

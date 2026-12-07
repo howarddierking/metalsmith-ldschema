@@ -12,6 +12,8 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const SITE_DIR = join(__dirname, 'site');
 const HOST = '0.0.0.0';
 const PORT = 8080;
+// --once: build a single time and exit (no watching or serving), e.g. for CI
+const ONCE = process.argv.includes('--once');
 
 // minimal jstransformer for ejs, used by @metalsmith/layouts
 const ejsTransformer = {
@@ -75,7 +77,7 @@ let serving = false;
 metalsmith(__dirname)
   .source('./src')
   .destination('./site')
-  .watch(['src', 'layouts'])
+  .watch(ONCE ? false : ['src', 'layouts'])
   .use(ldschema({
     classLayout: 'class.ejs',
     propertyLayout: 'property.ejs',
@@ -92,10 +94,14 @@ metalsmith(__dirname)
   }))
   .use(components(['bootstrap', 'jquery']))
   .build(function(err){
-    if(err)
-      return console.error(err);
+    if(err){
+      console.error(err);
+      if(ONCE)
+        process.exitCode = 1;
+      return;
+    }
     console.info('Site build successful!');
-    if(!serving){
+    if(!ONCE && !serving){
       serving = true;
       serve(SITE_DIR);
     }

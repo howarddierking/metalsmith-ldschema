@@ -1,0 +1,66 @@
+name: CI
+
+# Lint, test, and audit the plugin, and build the reference sites,
+# on every push to master and every pull request.
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plugin:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: plugin
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+
+      - run: npm ci
+
+      - run: npm run lint
+
+      - run: npm test
+
+      - run: npm audit --audit-level=moderate
+
+  reference:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [turtle, json-ld]
+    defaults:
+      run:
+        working-directory: reference/${{ matrix.site }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+
+      # build.js imports the plugin from ../../plugin/src, which needs its dependencies
+      - name: Install plugin dependencies
+        run: npm ci
+        working-directory: plugin
+
+      - run: npm ci
+
+      - run: npm audit --audit-level=moderate
+
+      - run: npm run build:once
+
+      - name: Check generated site
+        run: test -f site/index.html && test -f site/components/jquery/dist/jquery.min.js
