@@ -1,6 +1,6 @@
 import * as R from 'ramda';
 import * as Rx from '../src/ramdaExt.js';
-import {should} from 'chai';
+import { should } from 'chai';
 should();
 
 // containsID: {k: v} -> {k: v} -> Boolean
@@ -22,13 +22,23 @@ describe('ramdaExt', () => {
     describe('uniqueAppendWith', () => {
         it('should append item to list when not found in the list', () => {
             const entry = { id: 'baz', q: 'a' };
-            const list = [{ id: 'foo', q: 'b' }, { id: 'bar', q: 'c' }];
-            const expected = [{ id: 'foo', q: 'b' }, { id: 'bar', q: 'c' }, { id: 'baz', q: 'a' }];
+            const list = [
+                { id: 'foo', q: 'b' },
+                { id: 'bar', q: 'c' }
+            ];
+            const expected = [
+                { id: 'foo', q: 'b' },
+                { id: 'bar', q: 'c' },
+                { id: 'baz', q: 'a' }
+            ];
             Rx.uniqueAppendWith(containsID, entry, list).should.eql(expected);
         });
         it('should not append item to list when it is already in the list', () => {
             const entry = { id: 'foo', q: 'a' };
-            const list = [{ id: 'foo', q: 'b' }, { id: 'bar', q: 'c' }];
+            const list = [
+                { id: 'foo', q: 'b' },
+                { id: 'bar', q: 'c' }
+            ];
             Rx.uniqueAppendWith(containsID, entry, list).should.eql(list);
         });
     });

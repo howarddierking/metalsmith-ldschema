@@ -1,5 +1,5 @@
 import * as fsImpl from '../src/fs.js';
-import {should} from 'chai';
+import { should } from 'chai';
 should();
 
 describe('metalsmithFs/impl', () => {

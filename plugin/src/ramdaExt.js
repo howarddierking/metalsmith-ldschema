@@ -32,10 +32,4 @@ const uniqueAppendWith = R.curry((includes, item, list) => {
 // uniqueAppend: a -> [a] -> [a]
 const uniqueAppend = uniqueAppendWith(R.equals);
 
-export {
-    first,
-    second,
-    throwException as throw,
-    uniqueAppend,
-    uniqueAppendWith
-};
+export { first, second, throwException as throw, uniqueAppend, uniqueAppendWith };

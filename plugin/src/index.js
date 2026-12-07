@@ -2,7 +2,7 @@ import { Buffer } from 'buffer';
 import * as R from 'ramda';
 import * as path from 'path';
 import { getRdfFiles } from './fs.js';
-import { from as loadGraph} from './loader.js';  
+import { from as loadGraph } from './loader.js';
 import clownface from 'clownface';
 import namespace from '@rdfjs/namespace';
 
@@ -23,17 +23,16 @@ const ns = {
 
 const INDEX_FILENAME = 'index.html';
 
-
 const generateSite = R.curry(async (options, files, metalsmith, done) => {
-    if(!options.classLayout) throw new Error('options.classLayout is required');
-    if(!options.propertyLayout) throw new Error('options.propertyLayout is required');
-    if(!options.indexLayout) throw new Error('options.indexLayout is required');
-    if(!options.base) throw new Error('options.base is required');
-    
+    if (!options.classLayout) throw new Error('options.classLayout is required');
+    if (!options.propertyLayout) throw new Error('options.propertyLayout is required');
+    if (!options.indexLayout) throw new Error('options.indexLayout is required');
+    if (!options.base) throw new Error('options.base is required');
+
     const rdfFiles = getRdfFiles(files);
     const ds = await loadGraph(options, rdfFiles);
 
-    const ptr = clownface({dataset: ds});
+    const ptr = clownface({ dataset: ds });
 
     const classes = ptr.has(ns.rdf`type`, [ns.rdfs`Class`, ns.owl`Class`]);
 
@@ -45,11 +44,16 @@ const generateSite = R.curry(async (options, files, metalsmith, done) => {
             ns,
             basename: path.basename,
             layout: options.classLayout,
-            contents: Buffer.from('')};
+            contents: Buffer.from('')
+        };
         files[filename] = fileDetails;
     });
 
-    const properties = ptr.has(ns.rdf`type`, [ns.rdf`Property`, ns.owl`DatatypeProperty`, ns.owl`ObjectProperty`]);
+    const properties = ptr.has(ns.rdf`type`, [
+        ns.rdf`Property`,
+        ns.owl`DatatypeProperty`,
+        ns.owl`ObjectProperty`
+    ]);
 
     properties.forEach(p => {
         const filename = `${path.basename(p.term.value)}.html`;
@@ -59,7 +63,8 @@ const generateSite = R.curry(async (options, files, metalsmith, done) => {
             ns,
             basename: path.basename,
             layout: options.propertyLayout,
-            contents: Buffer.from('')};
+            contents: Buffer.from('')
+        };
         files[filename] = fileDetails;
     });
 

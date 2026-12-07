@@ -12,14 +12,13 @@ const testFilePath = testFileName => {
 
 describe('graph', () => {
     describe('loader', () => {
-        const loaderConfig = { 
-            baseIRI: 'http://schema.acme.com/' 
-        }; 
+        const loaderConfig = {
+            baseIRI: 'http://schema.acme.com/'
+        };
 
         describe('#from', () => {
             let input = null;
 
-            // eslint-disable-next-line no-undef
             // https://stackoverflow.com/questions/8817423/why-is-dirname-not-defined-in-node-repl
             before(() => {
                 input = {

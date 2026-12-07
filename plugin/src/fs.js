@@ -11,25 +11,13 @@ const rdfTypes = {
 const isRdf = R.ifElse(
     R.isNil,
     R.always(false),
-    R.pipe(
-        path.extname,
-        R.includes(R.__, R.keys(rdfTypes))
-    )
+    R.pipe(path.extname, R.includes(R.__, R.keys(rdfTypes)))
 );
 
 // {k: v} -> {k: v}
-const getRdfFiles = R.pickBy(
-    R.pipe(
-        R.nthArg(1),
-        isRdf
-    )
-);
+const getRdfFiles = R.pickBy(R.pipe(R.nthArg(1), isRdf));
 
 // {f: {k: v}} -> {f: v}
 const filePairs = R.map(v => v.contents);
 
-export {
-    isRdf,
-    getRdfFiles,
-    filePairs
-};
+export { isRdf, getRdfFiles, filePairs };
