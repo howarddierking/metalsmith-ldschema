@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'url';
 import { dirname, join, normalize, extname } from 'path';
 import { createServer } from 'http';
-import { readFile, stat } from 'fs/promises';
+import { readFile, readdir, stat } from 'fs/promises';
 import metalsmith from 'metalsmith';
 import layouts from '@metalsmith/layouts';
 import permalinks from '@metalsmith/permalinks';
@@ -55,6 +55,21 @@ function serve(dir) {
   }).listen(PORT, HOST, () => console.info(`Serving ${dir} at http://localhost:${PORT}`));
 }
 
+// adds each package's dist/ folder from node_modules to the site at
+// components/<package>/dist/, so browser libraries aren't vendored in src/
+function components(packages) {
+  return async files => {
+    for (const pkg of packages) {
+      const dist = join(__dirname, 'node_modules', pkg, 'dist');
+      for (const rel of await readdir(dist, { recursive: true })) {
+        const full = join(dist, rel);
+        if ((await stat(full)).isFile())
+          files[join('components', pkg, 'dist', rel)] = { contents: await readFile(full) };
+      }
+    }
+  };
+}
+
 let serving = false;
 
 metalsmith(__dirname)
@@ -75,6 +90,7 @@ metalsmith(__dirname)
     // class and property names can differ only by case (e.g. Bug vs. bug)
     slug: { lower: false }
   }))
+  .use(components(['bootstrap', 'jquery']))
   .build(function(err){
     if(err)
       return console.error(err);
